@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertex set has exactly $23$ vertices. Graphs are finite, undirected and simple, with at least one edge. Disconnected graphs and isolated vertices are allowed.",
+      "id": "graph-domain",
+      "lean_fragment": "0 < span ∧\n    ∃ (edges : Finset (Fin 23 × Fin 23))\n      (color : Fin 23 × Fin 23 → ℕ)\n      (first stop : Fin 23 → ℕ),\n      (∀ e ∈ edges, e.1 < e.2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer span $w$, an interval edge-coloring is a map $c:E(G)\\to\\{1,\\ldots,w\\}$ whose image is all of $\\{1,\\ldots,w\\}$. Distinct edges with a common endpoint receive distinct colors.",
+      "id": "proper-surjective-palette",
+      "lean_fragment": "(∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ span) ∧\n      (∀ e ∈ edges, ∀ f ∈ edges, ∀ v ∈ ({e.1, e.2} : Finset (Fin 23)),\n        v ∈ ({f.1, f.2} : Finset (Fin 23)) → color e = color f → e = f) ∧\n      (∀ t : ℕ, 1 ≤ t → t ≤ span → ∃ e ∈ edges, color e = t) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each nonisolated vertex $v$, the set of colors on incident edges is $\\{a_v,a_v+1,\\ldots,b_v\\}$ for integers $1\\le a_v\\le b_v\\le w$. An isolated vertex has an empty incident palette.",
+      "id": "local-intervals",
+      "lean_fragment": "(∀ v : Fin 23, ∀ t : ℕ,\n        (∃ e ∈ edges, color e = t ∧ v ∈ ({e.1, e.2} : Finset (Fin 23))) ↔\n          first v ≤ t ∧ t < stop v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The frozen proposition says that $39$ is the greatest element of the set of attainable positive spans.",
+      "id": "order-23-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsGreatest {span : ℕ | lin23Attainable span} 39",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55f44a7f6455427e8375294808a54418abc16d9b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses attainment of 39 and boundedness of every attainable span for the full order-23 graph class.",
+      "credit": "Yu-Chia Lin posed the odd-order classification direction in arXiv:2612.05310v1, §11, printed p. 31 (2026). Lin’s §1 and Lemma 3.6 give the graph model and Takagi bound, and Theorem 1.2 leaves the order-23 choice between 38 and 39. TrureTuring’s separate repository-derived result exactOptimum23 at 6a75e45ffa17e072af804ba14016546336421869 gives 38. The introducing commit a6025d1f5e3e58b84a593812b14c3dc944148397 credits ElonSG and co-author Loning in PR #41198.",
+      "motivation": "The universal bound leaves two possible values at order 23. Determining attainability at its upper end settles this instance of the odd-order classification.",
+      "statement": "For an integer $n\\ge 2$, let $M(n)$ be the greatest span of an interval edge-coloring among all simple graphs with exactly $n$ vertices and at least one edge. Define\n$$\nT(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^j x,\\mathbb Z),\\qquad\nD(n)=\\lceil nT(1/n)\\rceil,\\qquad\nW^*(n)=2n-2-D(n).\n$$\nLin asks which odd orders attain the Takagi upper bound. At order $n=23$, Lemma 3.6 gives $q=\\lceil\\log_2 23\\rceil=5$ and $D(23)=5$, because $23\\le 3\\cdot 2^{q-2}=24$. Consequently $W^*(23)=39$. Theorem 1.2 gives $38\\le M(23)\\le39$.\n\nDoes the equality\n$$\nM(23)=W^*(23)=39\n$$\nhold? Prove or disprove this equality.",
+      "title": "Lin’s odd-order interval edge-coloring equality question at order 23"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画 39 的可达性，以及 23 阶图全部可达跨度的上界。",
+      "credit": "Yu-Chia Lin 在 2026 年 arXiv:2612.05310v1 第 11 节结语（印刷第 31 页）提出奇数阶分类问题。原文第 1 节给出图和着色定义，引理 3.6 与定理 1.2 给出 23 阶的两个候选值。TrureTuring 的固定声明 exactOptimum23 得到最大跨度 38。引入提交 a6025d1f5e3e58b84a593812b14c3dc944148397（PR #41198）署名 ElonSG，合著者为 Loning。",
+      "motivation": "23 阶的最大跨度只可能取两个值。判断上界能否达到，解决了奇数阶分类问题的这个实例。",
+      "statement": "对整数 $n\\ge 2$，记 $M(n)$ 为恰有 $n$ 个顶点且至少含一条边的所有简单图的区间边着色最大可达跨度。定义\n$$\nT(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^j x,\\mathbb Z),\\qquad\nD(n)=\\lceil nT(1/n)\\rceil,\\qquad\nW^*(n)=2n-2-D(n).\n$$\nLin 提问哪些奇数阶能够达到 Takagi 上界。在 $n=23$ 时，由引理 3.6 得 $q=\\lceil\\log_2 23\\rceil=5$ 且 $D(23)=5$，因为 $23\\le 3\\cdot 2^{q-2}=24$。因此 $W^*(23)=39$。定理 1.2 给出 $38\\le M(23)\\le39$。\n\n等式\n$$\nM(23)=W^*(23)=39\n$$\n是否成立？请证明或否证这一等式。",
+      "title": "Lin 的奇数阶区间边着色等号问题（23 阶）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-055251-C99D-LinOddOrderIntervalEdgeColoring23",
+  "review_scope": {
+    "boundary_cases": "Isolated vertices use empty half-open palettes. There is no connectedness assumption. No zero span is attainable.",
+    "correspondence": {
+      "conclusion": "The target is M(23) = W*(23) = 39, expressed by IsGreatest on attainable spans.",
+      "correspondence": "Label the whole vertex set by Fin 23. Sort the endpoints of every edge and store the pairs in a finset. Extend the edge coloring arbitrarily off that finset. For each nonempty palette use the least color and one past the greatest color as endpoints. Reverse these steps to obtain a graph and its coloring. Global coverage gives an edge at color 1. Taking the greatest attainable span then recovers M(23).",
+      "definitions": "M(n) maximizes the span of a proper, globally surjective interval edge-coloring of a simple graph on n vertices with at least one edge. W*(n) = 2n − 2 − ceil(nT(1/n)), where T is the Takagi function.",
+      "hypotheses": "The order is exactly 23. Positive spans, isolated vertices and disconnected graphs are permitted under the original conditions on the edge set and palettes.",
+      "reviewer": "site-review-JRR2UyAG8GLMgMrh_gGiVRgqTveTIL4KhEN0_WX0ApI",
+      "scope": "One fixed instance of the odd-order question. Order 15, 19 and 21 records and the separate clique-restricted M_r(n) question have other domains.",
+      "source_statement": "Lin v1 §11, Concluding perspective, asks which odd orders satisfy M(n) = W*(n), beginning at 15. This manuscript asks the instance n = 23."
+    },
+    "dependencies": "Lin v1 §1, Theorems 1.1–1.2, Lemma 3.6 and §11. The target imports Mathlib. The separately compiled disproof imports the pinned TrureTuring optimum theorem.",
+    "domains": "The carrier is Fin 23 and spans are positive natural numbers. Simple undirected edges are ordered pairs in a finset.",
+    "nonvacuity": "A one-edge graph attains span 1. The fixed upstream witness provides an order-23 interval coloring of span 38.",
+    "preparer": "site-publication-55f44a7f6455427e8375294808a54418abc16d9b",
+    "reviewer": "site-review-JRR2UyAG8GLMgMrh_gGiVRgqTveTIL4KhEN0_WX0ApI",
+    "source_sha256": "1fa8c04d040655021f76e5abd15f09d07b37900837f3d3649e6af5752771d600",
+    "target_digest": "ad90f2f4fd381847d90d3f833dd4ec8e18c17dc688a68cb7383e4fec8a6e9932"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yu-Chia Lin"
+    ],
+    "locator": "§11, Concluding perspective, printed p. 31, “Characterizing which odd orders satisfy M(n) = W*(n) (beginning at n = 15)” (n = 23 instance). Definitions in §1 (pp. 2–3), Theorems 1.1–1.2 (p. 3), Lemma 3.6 (pp. 9–10).",
+    "path": "README.md",
+    "prior_credit": "Yu-Chia Lin (2026), arXiv:2612.05310v1: Theorem 1.1 and Lemma 3.6 establish W*(23)=39; Theorem 1.2 gives 38 ≤ M(23) ≤ 39, all even-order values, and equality for the odd families n=2^j+1 or n=3·2^j+1 (j≥1). Proposition 11.2 gives M(11)=15. The order-23 equality is left within the open classification in §11. The TrureTuring team subsequently settled order 23: M(23)=38, by IntervalOrder23.exactOptimum23 in D5/S3/Combinatorics/Graph/EdgeColouring/IntervalOrder23/Optimum23.lean at pinned revision 6a75e45ffa17e072af804ba14016546336421869. Blueprint Theorem 1.2 records a repository-derived result. The introducing commit a6025d1f5e3e58b84a593812b14c3dc944148397 credits ElonSG and co-author Loning (PR #41198).",
+    "revision": "55f44a7f6455427e8375294808a54418abc16d9b",
+    "sha256": "1fa8c04d040655021f76e5abd15f09d07b37900837f3d3649e6af5752771d600"
+  },
+  "source_digest": "1fa8c04d040655021f76e5abd15f09d07b37900837f3d3649e6af5752771d600",
+  "sources": {
+    "README.md": {
+      "sha256": "1fa8c04d040655021f76e5abd15f09d07b37900837f3d3649e6af5752771d600"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Attainable positive interval edge-coloring spans on the labeled vertex set Fin 23.\nEach edge is represented once, by its increasing pair of endpoints. An empty\nhalf-open local interval is permitted, so isolated vertices are allowed. -/\ndef lin23Attainable (span : ℕ) : Prop :=\n  0 < span ∧\n    ∃ (edges : Finset (Fin 23 × Fin 23))\n      (color : Fin 23 × Fin 23 → ℕ)\n      (first stop : Fin 23 → ℕ),\n      (∀ e ∈ edges, e.1 < e.2) ∧\n      (∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ span) ∧\n      (∀ e ∈ edges, ∀ f ∈ edges, ∀ v ∈ ({e.1, e.2} : Finset (Fin 23)),\n        v ∈ ({f.1, f.2} : Finset (Fin 23)) → color e = color f → e = f) ∧\n      (∀ t : ℕ, 1 ≤ t → t ≤ span → ∃ e ∈ edges, color e = t) ∧\n      (∀ v : Fin 23, ∀ t : ℕ,\n        (∃ e ∈ edges, color e = t ∧ v ∈ ({e.1, e.2} : Finset (Fin 23))) ↔\n          first v ≤ t ∧ t < stop v)\n\n/-- Lin's odd-order equality question at n = 23; Lemma 3.6 gives W*(23) = 39. -/\ndef wishpool_target_prop : Prop :=\n  IsGreatest {span : ℕ | lin23Attainable span} 39\n",
+    "state": "preparing",
+    "target_digest": "ad90f2f4fd381847d90d3f833dd4ec8e18c17dc688a68cb7383e4fec8a6e9932"
+  },
+  "target_id": "proposition"
+}

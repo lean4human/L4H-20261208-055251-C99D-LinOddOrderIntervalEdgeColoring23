@@ -24,6 +24,30 @@
           "value": "该题判定定理 1.2 所给两个奇数阶等号族之外的一个具体阶数能否达到 Takagi 普适上界，从而确定所有简单图的最大可达跨度是否达到该上界，并解决奇数阶分类问题的一个实例。"
         }
       },
+      "review": {
+        "boundary_cases": "Isolated vertices use empty half-open palettes. There is no connectedness assumption. No zero span is attainable.",
+        "correspondence": {
+          "conclusion": "The target is M(23) = W*(23) = 39, expressed by IsGreatest on attainable spans.",
+          "correspondence": "Label the whole vertex set by Fin 23. Sort the endpoints of every edge and store the pairs in a finset. Extend the edge coloring arbitrarily off that finset. For each nonempty palette use the least color and one past the greatest color as endpoints. Reverse these steps to obtain a graph and its coloring. Global coverage gives an edge at color 1. Taking the greatest attainable span then recovers M(23).",
+          "definitions": "M(n) maximizes the span of a proper, globally surjective interval edge-coloring of a simple graph on n vertices with at least one edge. W*(n) = 2n − 2 − ceil(nT(1/n)), where T is the Takagi function.",
+          "hypotheses": "The order is exactly 23. Positive spans, isolated vertices and disconnected graphs are permitted under the original conditions on the edge set and palettes.",
+          "reviewer": "site-review-JRR2UyAG8GLMgMrh_gGiVRgqTveTIL4KhEN0_WX0ApI",
+          "scope": "One fixed instance of the odd-order question. Order 15, 19 and 21 records and the separate clique-restricted M_r(n) question have other domains.",
+          "source_statement": "Lin v1 §11, Concluding perspective, asks which odd orders satisfy M(n) = W*(n), beginning at 15. This manuscript asks the instance n = 23."
+        },
+        "dependencies": "Lin v1 §1, Theorems 1.1–1.2, Lemma 3.6 and §11. The target imports Mathlib. The separately compiled disproof imports the pinned TrureTuring optimum theorem.",
+        "domains": "The carrier is Fin 23 and spans are positive natural numbers. Simple undirected edges are ordered pairs in a finset.",
+        "evidence": {
+          "audit_sha256": "6603b965ed2f0c69f62e5f18d95f3a8fd1fc169edee13df761751e554be2e1ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "84fbaf626b413bd8fe549260755a6c516e8f9fa69349a21ed3aee70e80c613db"
+        },
+        "nonvacuity": "A one-edge graph attains span 1. The fixed upstream witness provides an order-23 interval coloring of span 38.",
+        "preparer": "site-publication-55f44a7f6455427e8375294808a54418abc16d9b",
+        "reviewer": "site-review-JRR2UyAG8GLMgMrh_gGiVRgqTveTIL4KhEN0_WX0ApI",
+        "source_sha256": "1fa8c04d040655021f76e5abd15f09d07b37900837f3d3649e6af5752771d600",
+        "target_digest": "ad90f2f4fd381847d90d3f833dd4ec8e18c17dc688a68cb7383e4fec8a6e9932"
+      },
       "source": {
         "authors": [
           "Yu-Chia Lin"
@@ -34,7 +58,7 @@
         "revision": "55f44a7f6455427e8375294808a54418abc16d9b",
         "sha256": "1fa8c04d040655021f76e5abd15f09d07b37900837f3d3649e6af5752771d600"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ad90f2f4fd381847d90d3f833dd4ec8e18c17dc688a68cb7383e4fec8a6e9932"
     }
   }
