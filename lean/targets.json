@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-055251-C99D-LinOddOrderIntervalEdgeColoring23",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $n\\ge 2$, let $M(n)$ be the greatest span of an interval edge-coloring among all simple graphs with exactly $n$ vertices and at least one edge. Define\n$$\nT(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^j x,\\mathbb Z),\\qquad\nD(n)=\\lceil nT(1/n)\\rceil,\\qquad\nW^*(n)=2n-2-D(n).\n$$\nLin asks which odd orders attain the Takagi upper bound. At order $n=23$, Lemma 3.6 gives $q=\\lceil\\log_2 23\\rceil=5$ and $D(23)=5$, because $23\\le 3\\cdot 2^{q-2}=24$. Consequently $W^*(23)=39$. Theorem 1.2 gives $38\\le M(23)\\le39$.\n\nDoes the equality\n$$\nM(23)=W^*(23)=39\n$$\nhold? Prove or disprove this equality.",
+          "title": "Lin’s odd-order interval edge-coloring equality question at order 23",
+          "value": "This determines whether the universal Takagi bound is sharp at a specific odd order outside the two equality families established in Theorem 1.2. It distinguishes the attainable maximum over all simple graphs from the upper bound and settles one instance of the odd-order classification."
+        },
+        "zh": {
+          "statement": "对整数 $n\\ge 2$，记 $M(n)$ 为恰有 $n$ 个顶点且至少含一条边的所有简单图的区间边着色最大可达跨度。定义\n$$\nT(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^j x,\\mathbb Z),\\qquad\nD(n)=\\lceil nT(1/n)\\rceil,\\qquad\nW^*(n)=2n-2-D(n).\n$$\nLin 提问哪些奇数阶能够达到 Takagi 上界。在 $n=23$ 时，由引理 3.6 得 $q=\\lceil\\log_2 23\\rceil=5$ 且 $D(23)=5$，因为 $23\\le 3\\cdot 2^{q-2}=24$。因此 $W^*(23)=39$。定理 1.2 给出 $38\\le M(23)\\le39$。\n\n等式\n$$\nM(23)=W^*(23)=39\n$$\n是否成立？请证明或否证这一等式。",
+          "title": "Lin 的奇数阶区间边着色等号问题（23 阶）",
+          "value": "该题判定定理 1.2 所给两个奇数阶等号族之外的一个具体阶数能否达到 Takagi 普适上界，从而确定所有简单图的最大可达跨度是否达到该上界，并解决奇数阶分类问题的一个实例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yu-Chia Lin"
+        ],
+        "locator": "§11, Concluding perspective, printed p. 31, “Characterizing which odd orders satisfy M(n) = W*(n) (beginning at n = 15)” (n = 23 instance). Definitions in §1 (pp. 2–3), Theorems 1.1–1.2 (p. 3), Lemma 3.6 (pp. 9–10).",
+        "path": "README.md",
+        "prior_credit": "Yu-Chia Lin (2026), arXiv:2612.05310v1: Theorem 1.1 and Lemma 3.6 establish W*(23)=39; Theorem 1.2 gives 38 ≤ M(23) ≤ 39, all even-order values, and equality for the odd families n=2^j+1 or n=3·2^j+1 (j≥1). Proposition 11.2 gives M(11)=15. The order-23 equality is left within the open classification in §11. The TrureTuring team subsequently settled order 23: M(23)=38, by IntervalOrder23.exactOptimum23 in D5/S3/Combinatorics/Graph/EdgeColouring/IntervalOrder23/Optimum23.lean at pinned revision 6a75e45ffa17e072af804ba14016546336421869. Blueprint Theorem 1.2 records a repository-derived result. The introducing commit a6025d1f5e3e58b84a593812b14c3dc944148397 credits ElonSG and co-author Loning (PR #41198).",
+        "revision": "55f44a7f6455427e8375294808a54418abc16d9b",
+        "sha256": "1fa8c04d040655021f76e5abd15f09d07b37900837f3d3649e6af5752771d600"
+      },
+      "state": "preparing",
+      "target_digest": "ad90f2f4fd381847d90d3f833dd4ec8e18c17dc688a68cb7383e4fec8a6e9932"
+    }
+  }
 }
