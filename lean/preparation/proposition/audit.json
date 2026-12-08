@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Unused vertices remain in Fin 23 and have empty incident palettes.",
+      "clause": "graph-domain",
+      "conclusion": "The graph domain is the full order-23 domain in Lin §1.",
+      "definitions": "Transport along a vertex labeling by Fin 23. A finset of strictly increasing pairs represents each undirected edge exactly once and excludes loops.",
+      "dependencies": "Lin v1 §1, printed p. 2. The formal carrier and edge finset are Mathlib types.",
+      "hypotheses": "The span is positive; the cover condition forces a color-1 edge. No connectedness or positive minimum degree is required.",
+      "nonvacuity": "One edge of color 1 and 21 isolated vertices attain span 1.",
+      "quantifiers": "For every attainable span there must exist a finite edge set and coloring on the full 23-element carrier.",
+      "scope_and_credit": "The graph definition follows Yu-Chia Lin. This instance takes order 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiple disjoint edges may share a color. Colors outside the palette never occur on an edge.",
+      "clause": "proper-surjective-palette",
+      "conclusion": "Each color is used at least once and its edges form a matching.",
+      "definitions": "Palette bounds give the color codomain. The equality implication gives properness. The cover field gives surjectivity.",
+      "dependencies": "Lin v1 §1, printed p. 2, defines the global palette and proper edge-coloring condition. Finset membership restricts those conditions to graph edges.",
+      "hypotheses": "Only members of the edge finset affect the colors or palette.",
+      "nonvacuity": "For positive span, the condition at color 1 gives a nonempty edge set.",
+      "quantifiers": "For every edge, each pair of incident edges, and every color from 1 through the candidate span.",
+      "scope_and_credit": "This is the proper interval w-coloring convention used by Lin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolates may take first = stop. A single incident color t takes first = t and stop = t + 1.",
+      "clause": "local-intervals",
+      "conclusion": "Local consecutive palettes match both ways under the closed-to-half-open endpoint conversion.",
+      "definitions": "The spectrum equals a half-open natural interval. For a nonempty closed palette from a to b, take first = a and stop = b + 1.",
+      "dependencies": "Lin v1 §1, printed p. 2, requires a contiguous set of colors at each nonisolated vertex. The spectrum equivalence enforces contiguity at all natural colors.",
+      "hypotheses": "For a nonempty interval, the global palette condition forces first ≥ 1 and stop − 1 ≤ span.",
+      "nonvacuity": "The one-edge span-1 coloring gives a singleton interval at each endpoint and empty intervals elsewhere.",
+      "quantifiers": "All labeled vertices and all natural colors satisfy the spectrum equivalence.",
+      "scope_and_credit": "Lin imposes the interval condition at each nonisolated vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "23 lies outside both odd equality families named in Theorem 1.2. Proposition 11.2 treats order 11.",
+      "clause": "order-23-equality",
+      "conclusion": "The target records the positive equality M(23) = W*(23). Its negation answers the same question in the negative.",
+      "definitions": "Taking the maximum across all colorings of all graphs is equivalent to Lin’s maximum of the per-graph maximum W(G).",
+      "dependencies": "Lin v1 §11, printed p. 31, and §1 Theorems 1.1–1.2 and Lemma 3.6.",
+      "hypotheses": "Theorem 1.2 gives 38 ≤ M(23) ≤ 39. Lemma 3.6 gives q = 5, D(23) = 5, and 2·23 − 2 − 5 = 39.",
+      "nonvacuity": "The fixed upstream witness attains 38. Its universal upper bound settles the numerical alternative.",
+      "quantifiers": "IsGreatest requires a witness at span 39 and an upper bound of 39 for every attainable natural span.",
+      "scope_and_credit": "Yu-Chia Lin posed the odd-order classification direction in arXiv:2612.05310v1, §11, printed p. 31 (2026). Lin’s §1 and Lemma 3.6 give the graph model and Takagi bound, and Theorem 1.2 leaves the order-23 choice between 38 and 39. TrureTuring’s separate repository-derived result exactOptimum23 at 6a75e45ffa17e072af804ba14016546336421869 gives 38. The introducing commit a6025d1f5e3e58b84a593812b14c3dc944148397 credits ElonSG and co-author Loning in PR #41198.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84fbaf626b413bd8fe549260755a6c516e8f9fa69349a21ed3aee70e80c613db",
+  "repository": "lean4human/L4H-20261208-055251-C99D-LinOddOrderIntervalEdgeColoring23",
+  "reviewer_operation": "site-review-JRR2UyAG8GLMgMrh_gGiVRgqTveTIL4KhEN0_WX0ApI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Label the whole vertex set by Fin 23. Sort the endpoints of every edge and store the pairs in a finset. Extend the edge coloring arbitrarily off that finset. For each nonempty palette use the least color and one past the greatest color as endpoints. Reverse these steps to obtain a graph and its coloring. Global coverage gives an edge at color 1. Taking the greatest attainable span then recovers M(23). One fixed instance of the odd-order question. Order 15, 19 and 21 records and the separate clique-restricted M_r(n) question have other domains. The two manuscript languages preserve the original definitions and the narrowed order. The paper’s closed-form ceiling gives q = 5 and D(23) = 5 because 23 ≤ 24. The frozen proposition’s greatest element 39 is therefore exactly the proposed equality. Both membership and the universal bound appear in IsGreatest. The source posed the odd-order classification question and gave the sandwich for this order. The separately attributed TrureTuring optimum supplies the complete disproof.",
+  "source_digest": "1fa8c04d040655021f76e5abd15f09d07b37900837f3d3649e6af5752771d600",
+  "target_id": "proposition"
+}
